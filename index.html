@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LUX GIFT — Premium Telegram Gifts</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #05070e;
+            --card-bg: rgba(13, 19, 38, 0.75);
+            --neon-blue: #00d2ff;
+            --deep-blue: #0051ff;
+            --neon-glow: 0 0 20px rgba(0, 210, 255, 0.45);
+            --border-glow: rgba(0, 210, 255, 0.25);
+            --text-main: #ffffff;
+            --text-muted: #8a99b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 90px;
+            position: relative;
+        }
+
+        /* Orqa fondagi ko'k neon nurlar */
+        .ambient-light-1 {
+            position: fixed;
+            top: -100px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 132, 255, 0.35) 0%, rgba(5, 7, 14, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+            animation: pulseGlow 6s infinite alternate;
+        }
+
+        .ambient-light-2 {
+            position: fixed;
+            bottom: 50px;
+            right: -100px;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.25) 0%, rgba(5, 7, 14, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+            animation: pulseGlow 8s infinite alternate-reverse;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* Header / Profil qismi */
+        .header {
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(8, 12, 24, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-glow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-blue), var(--deep-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            box-shadow: var(--neon-glow);
+            border: 1.5px solid #fff;
+        }
+
+        .user-details h3 {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .user-details span {
+            font-size: 12px;
+            color: var(--neon-blue);
+        }
+
+        .balance-pill {
+            background: linear-gradient(90deg, rgba(0, 81, 255, 0.3), rgba(0, 210, 255, 0.2));
+            border: 1px solid var(--neon-blue);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+            cursor: pointer;
+        }
+
+        /* Banner */
+        .promo-banner {
+            margin: 16px 20px;
+            padding: 20px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #071330 0%, #002b7a 100%);
+            border: 1px solid var(--neon-blue);
+            box-shadow: var(--neon-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::after {
+            content: '🎁';
+            position: absolute;
+            right: 15px;
+            bottom: -10px;
+            font-size: 75px;
+            opacity: 0.25;
+            transform: rotate(-15deg);
+        }
+
+        .promo-banner h2 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            background: linear-gradient(to right, #fff, #7ee8fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .promo-banner p {
+            font-size: 13px;
+            color: #cbd5e1;
+            max-width: 75%;
+            line-height: 1.4;
+        }
+
+        /* Qabul qiluvchi Username kiritish */
+        .target-box {
+            margin: 0 20px 18px;
+            background: var(--card-bg);
+            padding: 14px;
+            border-radius: 16px;
+            border: 1px solid var(--border-glow);
+        }
+
+        .target-box label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .input-group input {
+            flex: 1;
+            background: rgba(5, 7, 14, 0.9);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            padding: 12px 14px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 12px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn-self {
+            background: rgba(0, 210, 255, 0.15);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 0 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* Giftlar Grid */
+        .section-title {
+            padding: 0 20px;
+            margin-bottom: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            padding: 0 20px;
+        }
+
+        .gift-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 18px;
+            padding: 16px 12px;
+            text-align: center;
+            position: relative;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+        }
+
+        .gift-card:active {
+            transform: scale(0.96);
+        }
+
+        .gift-card.selected {
+            border: 1.5px solid var(--neon-blue);
+            background: rgba(0, 81, 255, 0.18);
+            box-shadow: var(--neon-glow);
+        }
+
+        .gift-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 210, 255, 0.2);
+            color: var(--neon-blue);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 7px;
+            border-radius: 8px;
+        }
+
+        .gift-emoji {
+            font-size: 46px;
+            margin: 8px 0;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.4));
+        }
+
+        .gift-name {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .gift-stars {
+            font-size: 12px;
+            color: #fbbf24;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .gift-price {
+            background: linear-gradient(90deg, var(--deep-blue), var(--neon-blue));
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* Tugma */
+        .action-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(90deg, #0051ff, #00d2ff);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--neon-glow);
+            transition: 0.3s;
+            margin-top: 14px;
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Sahifalar (Tabs) */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(8, 12, 24, 0.92);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-glow);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 16px;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-item.active {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.6);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        /* Modal oyna */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            align-items: flex-end;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-sheet {
+            background: #0b1122;
+            border-top: 1.5px solid var(--neon-blue);
+            border-radius: 24px 24px 0 0;
+            width: 100%;
+            padding: 24px 20px 34px;
+            box-shadow: 0 -10px 30px rgba(0, 210, 255, 0.25);
+        }
+
+        /* Admin Panel Maxsus Stil */
+        .admin-card {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid #00d2ff;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 0 20px 16px;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .stat-box {
+            background: rgba(0, 210, 255, 0.08);
+            border: 1px solid rgba(0, 210, 255, 0.25);
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .stat-box h4 { font-size: 18px; color: var(--neon-blue); }
+        .stat-box p { font-size: 11px; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-light-1"></div>
+    <div class="ambient-light-2"></div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="user-info">
+            <div class="avatar" id="userAvatar">B</div>
+            <div class="user-details">
+                <h3 id="userName">Yuklanmoqda...</h3>
+                <span id="userHandle">@username</span>
+            </div>
+        </div>
+        <div class="balance-pill" onclick="switchTab('wallet')">
+            <span>💎</span>
+            <span id="userBalance">0 UZS</span>
+        </div>
+    </div>
+
+    <!-- 1. DO'KON (GIFTS) TAB -->
+    <div id="tab-shop" class="tab-content active">
+        <div class="promo-banner">
+            <h2>TELEGRAM GIFTS API</h2>
+            <p>Istalgan do'stingizga yoki o'zingizga rasmiy Telegram sovg'alarini 1 soniyada yuboring!</p>
+        </div>
+
+        <div class="target-box">
+            <label>QABUL QILUVCHI USERNAME (@USERNAME)</label>
+            <div class="input-group">
+                <input type="text" id="targetUsername" placeholder="@username kiriting...">
+                <button class="btn-self" onclick="setSelfUsername()">O'zimga</button>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <span>🔥 Mavjud Giftlar</span>
+            <span style="font-size: 12px; color: var(--neon-blue);">API: Active 🟢</span>
+        </div>
+
+        <div class="gifts-grid" id="giftsContainer">
+            <!-- JS orqali to'ldiriladi -->
+        </div>
+    </div>
+
+    <!-- 2. HAMYON (WALLET) TAB -->
+    <div id="tab-wallet" class="tab-content">
+        <div style="padding: 20px;">
+            <div class="promo-banner" style="margin: 0 0 20px;">
+                <h2>HISOBNI TO'LDIRISH</h2>
+                <p>Avtomatik to'lov tizimi orqali balansingizni to'ldiring.</p>
+            </div>
+
+            <div class="target-box" style="margin: 0 0 16px;">
+                <label>TO'LOV SUMMASINI KIRITING (MIN: 5,000 UZS)</label>
+                <div class="input-group">
+                    <input type="number" id="depositAmount" placeholder="Masalan: 25000">
+                </div>
+                <button class="action-btn" onclick="requestDeposit()">💳 Karta / Click / Payme orqali to'lash</button>
+            </div>
+
+            <div class="target-box" style="margin: 0;">
+                <label>🎁 PROMO-KOD FAOLLASHTIRISH</label>
+                <div class="input-group">
+                    <input type="text" id="promoCodeInput" placeholder="Promo-kodni yozing...">
+                    <button class="btn-self" onclick="applyPromo()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. TARIX & REFERAL TAB -->
+    <div id="tab-history" class="tab-content">
+        <div style="padding: 20px;">
+            <div class="target-box" style="margin: 0 0 18px;">
+                <label>👥 REFERAL TIZIMI (HAR BIR DO'ST UCHUN 1,000 UZS)</label>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+                    Do'stlaringizni taklif qiling va ular harid qilganda 5% keshbek oling!
+                </p>
+                <button class="action-btn" style="margin-top: 0;" onclick="shareReferral()">🔗 Referal havolani ulashish</button>
+            </div>
+
+            <div class="section-title" style="padding: 0;">
+                <span>📜 So'nggi xaridlar</span>
+            </div>
+            <div id="historyList" style="margin-top: 10px;">
+                <p style="color: var(--text-muted); font-size: 13px; text-align: center; padding: 20px;">
+                    Hozircha xaridlar mavjud emas.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. MAXFIY ADMIN PANEL (FAQAT @uzs_234 UCHUN) -->
+    <div id="tab-admin" class="tab-content">
+        <div style="padding-top: 20px;">
+            <div class="section-title">
+                <span>👑 ADMIN PANEL (@uzs_234)</span>
+                <span style="font-size: 11px; background: #0051ff; padding: 3px 8px; border-radius: 6px;">SUPER ADMIN</span>
+            </div>
+
+            <div class="admin-card">
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <h4 id="statUsers">142</h4>
+                        <p>Jami Userlar</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4 id="statOrders">89</h4>
+                        <p>Yuborilgan Giftlar</p>
+                    </div>
+                </div>
+
+                <label style="font-size: 12px; color: var(--neon-blue); font-weight: 700;">API SOZLAMALARI (FRAGMENT / STARS API)</label>
+                <div class="input-group" style="margin: 8px 0 14px;">
+                    <input type="text" id="adminApiKey" placeholder="API Key / Hash kiriting...">
+                    <button class="btn-self" onclick="saveApiConfig()">Saqlash</button>
+                </div>
+
+                <label style="font-size: 12px; color: var(--neon-blue); font-weight: 700;">USER BALANSINI O'ZGARTIRISH</label>
+                <div class="input-group" style="margin: 8px 0;">
+                    <input type="text" id="adminTargetUser" placeholder="User ID yoki @username">
+                    <input type="number" id="adminAddBalance" placeholder="Summa">
+                </div>
+                <button class="action-btn" onclick="adminGiveBalance()">➕ Balans qo'shish (API Sync)</button>
+            </div>
+
+            <div class="admin-card">
+                <label style="font-size: 12px; color: var(--neon-blue); font-weight: 700;">YANGI PROMO-KOD YARATISH</label>
+                <div class="input-group" style="margin: 8px 0;">
+                    <input type="text" id="newPromoName" placeholder="Kod (masalan: LUX2026)">
+                    <input type="number" id="newPromoAmount" placeholder="Summa (UZS)">
+                </div>
+                <button class="action-btn" onclick="adminCreatePromo()">🎟 Promo-kodni faollashtirish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- XARIDNI TASDIQLASH MODALI -->
+    <div class="modal" id="confirmModal" onclick="closeModal(event)">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+            <div style="text-align: center;">
+                <span id="modalEmoji" style="font-size: 60px;">🎁</span>
+                <h3 id="modalTitle" style="font-size: 20px; margin: 10px 0 4px;">Gift Nomi</h3>
+                <p id="modalDesc" style="color: var(--text-muted); font-size: 13px; margin-bottom: 16px;">
+                    Qabul qiluvchi: <b id="modalTarget" style="color: #fff;">@username</b>
+                </p>
+                <div style="background: rgba(0, 210, 255, 0.1); padding: 12px; border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--border-glow);">
+                    <span style="font-size: 13px; color: var(--text-muted);">To'lov summasi:</span>
+                    <div id="modalPrice" style="font-size: 22px; font-weight: 800; color: var(--neon-blue);">0 UZS</div>
+                </div>
+                <button class="action-btn" onclick="confirmPurchase()">🚀 API orqali Gift yuborish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav" id="bottomNav">
+        <div class="nav-item active" onclick="switchTab('shop', this)">
+            <span class="nav-icon">🎁</span>
+            <span>Giftlar</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('wallet', this)">
+            <span class="nav-icon">💳</span>
+            <span>Hamyon</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('history', this)">
+            <span class="nav-icon">📊</span>
+            <span>Tarix</span>
+        </div>
+        <!-- Admin tugmasi faqat @uzs_234 ga ko'rinadi -->
+        <div class="nav-item" id="adminNavBtn" style="display: none;" onclick="switchTab('admin', this)">
+            <span class="nav-icon">👑</span>
+            <span>Admin</span>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.setHeaderColor('#05070e');
+        tg.setBackgroundColor('#05070e');
+
+        // Admin username tekshiruvi
+        const ADMIN_USERNAME = "uzs_234";
+
+        // Foydalanuvchi ma'lumotlari
+        const user = tg.initDataUnsafe?.user || {
+            id: 7777777,
+            first_name: "Mehmon",
+            username: "uzs_234" // Brauzerda test qilish uchun default admin
+        };
+
+        let userBalance = parseInt(localStorage.getItem('lux_balance_' + user.id)) || 50000;
+        let selectedGift = null;
+
+        // Rasmiy Telegram Giftlar ro'yxati (API IDlari bilan)
+        const giftsData = [
+            { id: "gift_heart_15", name: "Yurakcha (Heart)", stars: 15, price: 4500, emoji: "💝", tag: "TOP" },
+            { id: "gift_bear_15", name: "Ayiqcha (Teddy)", stars: 15, price: 4500, emoji: "🧸", tag: "HIT" },
+            { id: "gift_rose_25", name: "Atirgul (Rose)", stars: 25, price: 7500, emoji: "🌹", tag: "25 ⭐" },
+            { id: "gift_box_25", name: "Sovg'a qutisi", stars: 25, price: 7500, emoji: "🎁", tag: "25 ⭐" },
+            { id: "gift_cake_50", name: "Bayram torti", stars: 50, price: 14500, emoji: "🎂", tag: "50 ⭐" },
+            { id: "gift_rocket_50", name: "Raketa (Rocket)", stars: 50, price: 14500, emoji: "🚀", tag: "50 ⭐" },
+            { id: "gift_ring_100", name: "Olmos uzuk", stars: 100, price: 28000, emoji: "💍", tag: "VIP" },
+            { id: "gift_trophy_100", name: "Oltin Kubok", stars: 100, price: 28000, emoji: "🏆", tag: "RARE" }
+        ];
+
+        // Sahifa yuklanganda
+        function initApp() {
+            document.getElementById('userName').innerText = user.first_name;
+            document.getElementById('userHandle').innerText = user.username ? '@' + user.username : 'ID: ' + user.id;
+            document.getElementById('userAvatar').innerText = user.first_name.charAt(0).toUpperCase();
+            updateBalanceUI();
+            renderGifts();
+
+            // Faqat @uzs_234 bo'lsa Admin panel tugmasini ochish
+            if (user.username && user.username.toLowerCase() === ADMIN_USERNAME.toLowerCase()) {
+                document.getElementById('adminNavBtn').style.display = 'flex';
+            }
+        }
+
+        function updateBalanceUI() {
+            document.getElementById('userBalance').innerText = userBalance.toLocaleString() + " UZS";
+            localStorage.setItem('lux_balance_' + user.id, userBalance);
+        }
+
+        function setSelfUsername() {
+            if (user.username) {
+                document.getElementById('targetUsername').value = '@' + user.username;
+                tg.HapticFeedback.impactOccurred('light');
+            } else {
+                tg.showAlert("Sizda Telegram username o'rnatilmagan! Qo'lda kiriting.");
+            }
+        }
+
+        function renderGifts() {
+            const container = document.getElementById('giftsContainer');
+            container.innerHTML = giftsData.map(g => `
+                <div class="gift-card" onclick="openBuyModal('${g.id}')">
+                    <span class="gift-badge">${g.tag}</span>
+                    <span class="gift-emoji">${g.emoji}</span>
+                    <div class="gift-name">${g.name}</div>
+                    <div class="gift-stars">⭐ ${g.stars} Stars</div>
+                    <div class="gift-price">${g.price.toLocaleString()} UZS</div>
+                </div>
+            `).join('');
+        }
+
+        function openBuyModal(giftId) {
+            const target = document.getElementById('targetUsername').value.trim();
+            if (!target || !target.startsWith('@') || target.length < 4) {
+                tg.HapticFeedback.notificationOccurred('error');
+                tg.showAlert("⚠️ Iltimos, avval qabul qiluvchining @username manzilini to'g'ri kiriting!");
+                document.getElementById('targetUsername').focus();
+                return;
+            }
+
+            selectedGift = giftsData.find(x => x.id === giftId);
+            document.getElementById('modalEmoji').innerText = selectedGift.emoji;
+            document.getElementById('modalTitle').innerText = selectedGift.name;
+            document.getElementById('modalTarget').innerText = target;
+            document.getElementById('modalPrice').innerText = selectedGift.price.toLocaleString() + " UZS";
+            
+            document.getElementById('confirmModal').classList.add('show');
+            tg.HapticFeedback.impactOccurred('medium');
+        }
+
+        function closeModal(e) {
+            document.getElementById('confirmModal').classList.remove('show');
+        }
+
+        // API ga ma'lumot yuborish (Telegram WebApp Data orqali Python botga 100% yetib boradi)
+        function confirmPurchase() {
+            if (!selectedGift) return;
+            const target = document.getElementById('targetUsername').value.trim();
+
+            if (userBalance < selectedGift.price) {
+                tg.HapticFeedback.notificationOccurred('error');
+                tg.showAlert("❌ Balansingizda mablag' yetarli emas! Hamyon bo'limidan hisobingizni to'ldiring.");
+                closeModal();
+                switchTab('wallet');
+                return;
+            }
+
+            // Balansdan yechish
+            userBalance -= selectedGift.price;
+            updateBalanceUI();
+
+            // Python Bot API ga yuboriladigan JSON paket
+            const apiPayload = {
+                action: "buy_gift",
+                gift_id: selectedGift.id,
+                gift_name: selectedGift.name,
+                stars: selectedGift.stars,
+                price: selectedGift.price,
+                target_username: target,
+                buyer_id: user.id,
+                buyer_username: user.username || "no_user",
+                timestamp: Date.now()
+            };
+
+            tg.HapticFeedback.notificationOccurred('success');
+            
+            // Ma'lumotni botga uzatish
+            tg.sendData(JSON.stringify(apiPayload));
+        }
+
+        function requestDeposit() {
+            const amount = parseInt(document.getElementById('depositAmount').value);
+            if (!amount || amount < 5000) {
+                tg.showAlert("⚠️ Minimal to'lov summasi: 5,000 UZS");
+                return;
+            }
+            const payload = {
+                action: "deposit_request",
+                amount: amount,
+                user_id: user.id,
+                username: user.username || "no_user"
+            };
+            tg.sendData(JSON.stringify(payload));
+        }
+
+        function applyPromo() {
+            const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+            if (!code) return;
+            tg.sendData(JSON.stringify({
+                action: "use_promo",
+                code: code,
+                user_id: user.id
+            }));
+        }
+
+        function shareReferral() {
+            const botUsername = "SizningBotingizUsername"; // Bot usernameni yozing
+            const refLink = `https://t.me/${botUsername}?start=${user.id}`;
+            tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent("🎁 Telegram Giftlarni eng arzon narxda va 1 soniyada oling!")}`);
+        }
+
+        // ADMIN FUNKSIYALARI
+        function saveApiConfig() {
+            const apiKey = document.getElementById('adminApiKey').value.trim();
+            if (!apiKey) return tg.showAlert("API kalitni kiriting!");
+            tg.sendData(JSON.stringify({
+                action: "admin_set_api",
+                api_key: apiKey,
+                admin: user.username
+            }));
+        }
+
+        function adminGiveBalance() {
+            const target = document.getElementById('adminTargetUser').value.trim();
+            const amount = parseInt(document.getElementById('adminAddBalance').value);
+            if (!target || !amount) return tg.showAlert("Ma'lumotlarni to'liq kiriting!");
+            tg.sendData(JSON.stringify({
+                action: "admin_add_balance",
+                target: target,
+                amount: amount,
+                admin: user.username
+            }));
+        }
+
+        function adminCreatePromo() {
+            const code = document.getElementById('newPromoName').value.trim().toUpperCase();
+            const amount = parseInt(document.getElementById('newPromoAmount').value);
+            if (!code || !amount) return tg.showAlert("Promo-kod va summani kiriting!");
+            tg.sendData(JSON.stringify({
+                action: "admin_create_promo",
+                code: code,
+                amount: amount,
+                admin: user.username
+            }));
+        }
+
+        function switchTab(tabName, el) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+
+            if (el) {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                el.classList.add('active');
+            }
+            tg.HapticFeedback.selectionChanged();
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
